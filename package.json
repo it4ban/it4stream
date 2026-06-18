@@ -1,0 +1,25 @@
+{
+	"name": "itstream-backend",
+	"version": "1.0.0",
+	"description": "",
+	"main": "index.js",
+	"scripts": {
+		"dev": "npx tsc watch src/server.ts",
+		"build": "npx tsc",
+		"start": "node dist/server.js"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"type": "module",
+	"dependencies": {
+		"@types/node": "^25.9.3",
+		"dotenv": "^17.4.2",
+		"fastify": "^5.8.5",
+		"typescript": "^6.0.3"
+	},
+	"devDependencies": {
+		"@trivago/prettier-plugin-sort-imports": "^6.0.2",
+		"prettier": "3.8.4"
+	}
+}
