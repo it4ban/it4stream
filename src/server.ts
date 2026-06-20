@@ -12,7 +12,11 @@ const start = async () => {
 	const app = await buildApp(options)
 
 	try {
-		await app.listen({})
+		await app.listen({
+			port: process.env.BACKEND_PORT
+				? Number(process.env.BACKEND_PORT)
+				: 8888
+		})
 	} catch (err) {
 		app.log.error(err)
 		process.exit(1)

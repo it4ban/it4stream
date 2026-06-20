@@ -1,0 +1,24 @@
+services:
+    db:
+        container_name: postgres
+        image: postgres:17.10-alpine
+        restart: always
+        environment:
+            - POSTGRES_DB=${POSTGRES_DATABASE}
+            - POSTGRES_USER=${POSTGRES_USER}
+            - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+        ports:
+            - 5433:5432
+        volumes:
+            - pg_data:/var/lib/postgresql/data
+        networks:
+            - it4stream-backend
+        healthcheck:
+            test: ['CMD-SHELL', 'pg_isready -U postgres -d postgres']
+            interval: 5s
+            timeout: 2s
+            retries: 20
+volumes:
+    pg_data:
+networks:
+    it4stream-backend:
