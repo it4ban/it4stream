@@ -1,8 +1,5 @@
-import dotenv from 'dotenv'
-
 import { buildApp, type ServerOptions } from './app.js'
-
-dotenv.config()
+import { env } from './config/env.js'
 
 const options: ServerOptions = {
 	logger: true
@@ -13,12 +10,11 @@ const start = async () => {
 
 	try {
 		await app.listen({
-			port: process.env.BACKEND_PORT
-				? Number(process.env.BACKEND_PORT)
-				: 8888
+			port: env.BACKEND_PORT
 		})
 	} catch (err) {
 		app.log.error(err)
+		app.prisma.$disconnect()
 		process.exit(1)
 	}
 }
