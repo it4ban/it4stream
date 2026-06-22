@@ -10,11 +10,12 @@ const start = async () => {
 
 	try {
 		await app.listen({
-			port: env.BACKEND_PORT
+			port: env.BACKEND_PORT,
+			host: env.BACKEND_HOST
 		})
 	} catch (err) {
 		app.log.error(err)
-		app.prisma.$disconnect()
+		await app.close()
 		process.exit(1)
 	}
 }
